@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+resources/
+logs/
+data/
+# Secrets
+.env
+!.env.example
+
+# Test artifacts
+.coverage
+
+# Generated evaluation reports
+reports/

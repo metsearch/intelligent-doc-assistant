@@ -1,0 +1,212 @@
+[
+  {
+    "query_id": "q001",
+    "question": "What is machine learning, and how does it differ from traditional rule-based programming?",
+    "category": "fundamentals",
+    "difficulty": "easy",
+    "chapter": 1
+  },
+  {
+    "query_id": "q002",
+    "question": "What kinds of problems are particularly suitable for machine learning?",
+    "category": "fundamentals",
+    "difficulty": "easy",
+    "chapter": 1
+  },
+  {
+    "query_id": "q003",
+    "question": "Why is it important to understand the task and the available data before choosing a machine learning algorithm?",
+    "category": "problem_framing",
+    "difficulty": "medium",
+    "chapter": 1
+  },
+  {
+    "query_id": "q004",
+    "question": "What is the difference between supervised and unsupervised learning?",
+    "category": "fundamentals",
+    "difficulty": "easy",
+    "chapter": 2
+  },
+  {
+    "query_id": "q005",
+    "question": "What is the difference between classification and regression?",
+    "category": "supervised_learning",
+    "difficulty": "easy",
+    "chapter": 2
+  },
+  {
+    "query_id": "q006",
+    "question": "What are training data, test data, features, and target labels?",
+    "category": "fundamentals",
+    "difficulty": "easy",
+    "chapter": 1
+  },
+  {
+    "query_id": "q007",
+    "question": "What is overfitting, and why does it prevent a model from generalizing to new data?",
+    "category": "generalization",
+    "difficulty": "medium",
+    "chapter": 2
+  },
+  {
+    "query_id": "q008",
+    "question": "What is underfitting, and how does it differ from overfitting?",
+    "category": "generalization",
+    "difficulty": "medium",
+    "chapter": 2
+  },
+  {
+    "query_id": "q009",
+    "question": "How does model complexity relate to dataset size and generalization?",
+    "category": "generalization",
+    "difficulty": "hard",
+    "chapter": 2
+  },
+  {
+    "query_id": "q010",
+    "question": "How does the k-nearest neighbors algorithm make predictions for classification?",
+    "category": "algorithm",
+    "difficulty": "medium",
+    "chapter": 2
+  },
+  {
+    "query_id": "q011",
+    "question": "What are the main differences between ridge regression and lasso regression?",
+    "category": "algorithm_comparison",
+    "difficulty": "hard",
+    "chapter": 2
+  },
+  {
+    "query_id": "q012",
+    "question": "What is the role of regularization in linear models, and how do L1 and L2 regularization differ?",
+    "category": "algorithm",
+    "difficulty": "hard",
+    "chapter": 2
+  },
+  {
+    "query_id": "q013",
+    "question": "How does a decision tree make predictions, and what is pruning used for?",
+    "category": "algorithm",
+    "difficulty": "medium",
+    "chapter": 2
+  },
+  {
+    "query_id": "q014",
+    "question": "How does a random forest combine multiple decision trees, and why does it use randomness?",
+    "category": "algorithm",
+    "difficulty": "medium",
+    "chapter": 2
+  },
+  {
+    "query_id": "q015",
+    "question": "How does gradient boosting differ from random forests?",
+    "category": "algorithm_comparison",
+    "difficulty": "hard",
+    "chapter": 2
+  },
+  {
+    "query_id": "q016",
+    "question": "What is the kernel trick in support vector machines, and why is it useful?",
+    "category": "algorithm",
+    "difficulty": "hard",
+    "chapter": 2
+  },
+  {
+    "query_id": "q017",
+    "question": "Why do support vector machines and many other algorithms require feature scaling?",
+    "category": "preprocessing",
+    "difficulty": "medium",
+    "chapter": 2
+  },
+  {
+    "query_id": "q018",
+    "question": "What are the main strengths and limitations of neural networks described in the book?",
+    "category": "algorithm",
+    "difficulty": "medium",
+    "chapter": 2
+  },
+  {
+    "query_id": "q019",
+    "question": "What is unsupervised learning, and what kinds of structure can it discover in data?",
+    "category": "unsupervised_learning",
+    "difficulty": "easy",
+    "chapter": 3
+  },
+  {
+    "query_id": "q020",
+    "question": "How does k-means clustering assign observations to clusters, and what are its main limitations?",
+    "category": "clustering",
+    "difficulty": "medium",
+    "chapter": 3
+  },
+  {
+    "query_id": "q021",
+    "question": "How does DBSCAN identify clusters, and how does it handle noise points?",
+    "category": "clustering",
+    "difficulty": "medium",
+    "chapter": 3
+  },
+  {
+    "query_id": "q022",
+    "question": "What is the purpose of principal component analysis (PCA), and how does dimensionality reduction help?",
+    "category": "dimensionality_reduction",
+    "difficulty": "medium",
+    "chapter": 3
+  },
+  {
+    "query_id": "q023",
+    "question": "How does non-negative matrix factorization represent data, and when can it be useful?",
+    "category": "dimensionality_reduction",
+    "difficulty": "hard",
+    "chapter": 3
+  },
+  {
+    "query_id": "q024",
+    "question": "What is the difference between feature scaling and normalization?",
+    "category": "preprocessing",
+    "difficulty": "medium",
+    "chapter": 4
+  },
+  {
+    "query_id": "q025",
+    "question": "Why can the choice of data representation and feature engineering strongly affect model performance?",
+    "category": "feature_engineering",
+    "difficulty": "hard",
+    "chapter": 4
+  },
+  {
+    "query_id": "q026",
+    "question": "What is cross-validation, and why is it useful when evaluating machine learning models?",
+    "category": "model_evaluation",
+    "difficulty": "medium",
+    "chapter": 5
+  },
+  {
+    "query_id": "q027",
+    "question": "What is the difference between a training set, validation set, and test set?",
+    "category": "model_evaluation",
+    "difficulty": "medium",
+    "chapter": 5
+  },
+  {
+    "query_id": "q028",
+    "question": "How does grid search help select model hyperparameters, and how can it be combined with cross-validation?",
+    "category": "hyperparameter_tuning",
+    "difficulty": "medium",
+    "chapter": 5
+  },
+  {
+    "query_id": "q029",
+    "question": "Why should preprocessing steps be included inside a machine learning pipeline during cross-validation?",
+    "category": "pipelines",
+    "difficulty": "hard",
+    "chapter": 6
+  },
+  {
+    "query_id": "q030",
+    "question": "How can bag-of-words representations and TF-IDF be used to represent text for machine learning?",
+    "category": "text_processing",
+    "difficulty": "medium",
+    "chapter": 7
+  }
+]
