@@ -3,7 +3,7 @@ from unittest.mock import MagicMock
 import numpy as np
 
 from app.ingestion.models import Document
-from app.pipeline.ingestion_pipeline import IngestionPipeline
+from app.ingestion.service import IngestionService
 
 
 def test_ingest_builds_and_upserts_vector_points():
@@ -30,7 +30,7 @@ def test_ingest_builds_and_upserts_vector_points():
         "colbert_vecs": np.array([[[0.1] * 1024 for _ in range(5)]]),
     }
 
-    pipeline = IngestionPipeline(
+    pipeline = IngestionService(
         loader=loader,
         chunker=chunker,
         embedding_model=embedding_model,
@@ -98,7 +98,7 @@ def test_ingest_processes_chunks_in_embedding_batches():
         },
     ]
 
-    pipeline = IngestionPipeline(
+    pipeline = IngestionService(
         loader=loader,
         chunker=chunker,
         embedding_model=embedding_model,
@@ -123,7 +123,7 @@ def test_ingest_returns_zero_when_no_chunks_are_generated():
     loader.load.return_value = [Document(page_content="Page text")]
     chunker.split_documents.return_value = []
 
-    pipeline = IngestionPipeline(
+    pipeline = IngestionService(
         loader=loader,
         chunker=chunker,
         embedding_model=embedding_model,

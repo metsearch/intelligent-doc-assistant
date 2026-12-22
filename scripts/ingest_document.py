@@ -7,7 +7,7 @@ from app.embeddings.model import EmbeddingModel
 from app.ingestion.chunker import TokenAwareChunker
 from app.ingestion.loader import PDFLoader
 from app.ingestion.tokenizer import DocumentTokenizer
-from app.pipeline.ingestion_pipeline import IngestionPipeline
+from app.ingestion.service import IngestionService
 from app.vectorstore.client import create_qdrant_client
 from app.vectorstore.collections import CollectionName
 from app.vectorstore.repository import VectorRepository
@@ -42,7 +42,7 @@ def main() -> None:
         repository.create_payload_indexes()
 
         # Build pipeline
-        pipeline = IngestionPipeline(
+        pipeline = IngestionService(
             loader=loader,
             chunker=chunker,
             embedding_model=embedding_model,

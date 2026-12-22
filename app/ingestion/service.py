@@ -1,18 +1,22 @@
 
 import logging
 from pathlib import Path
+from typing import Any
 from uuid import NAMESPACE_URL, uuid5
 
 from app.embeddings.model import EmbeddingModel
 from app.ingestion.chunker import TokenAwareChunker
 from app.ingestion.loader import PDFLoader
+from app.ingestion.models import Document
 from app.vectorstore.repository import VectorRepository
 from app.vectorstore.schemas import VectorPayload, VectorPoint
 
 logger = logging.getLogger(__name__)
 
 
-class IngestionPipeline:
+class IngestionService:
+    """Load -> chunk -> embed -> store a document in Qdrant."""
+
     def __init__(
         self,
         loader: PDFLoader,
@@ -59,37 +63,16 @@ class IngestionPipeline:
                 batch_size=self.embedding_batch_size,
             )
 
-            points = []
-
-            for i, chunk in enumerate(batch_chunks):
-                source = str(chunk.metadata.get("source", file_path))
-                page = chunk.metadata.get("page")
-
-                point_id = uuid5(
-                    NAMESPACE_URL,
-                    f"{source}:{page}:{batch_start + i}",
+            points = [
+                self._build_point(
+                    chunk=chunk,
+                    embeddings=embeddings,
+                    index_in_batch=i,
+                    chunk_index=batch_start + i,
+                    file_path=file_path,
                 )
-
-                sparse = embeddings["lexical_weights"][i]
-                colbert = embeddings["colbert_vecs"][i]
-
-                point = VectorPoint(
-                    id=point_id,
-                    dense=embeddings["dense_vecs"][i].tolist(),
-                    sparse={
-                        int(token_id): float(weight)
-                        for token_id, weight in sparse.items()
-                    },
-                    colbert=colbert.tolist(),
-                    payload=VectorPayload(
-                        text=chunk.page_content,
-                        source=source,
-                        page=page,
-                        document_type=chunk.metadata.get("document_type"),
-                    ),
-                )
-
-                points.append(point)
+                for i, chunk in enumerate(batch_chunks)
+            ]
 
             self.vector_repository.upload_points(
                 points,
@@ -105,3 +88,36 @@ class IngestionPipeline:
         )
 
         return inserted_count
+
+    @staticmethod
+    def _build_point(
+        chunk: Document,
+        embeddings: dict[str, Any],
+        index_in_batch: int,
+        chunk_index: int,
+        file_path: str | Path,
+    ) -> VectorPoint:
+        """Turn one chunk and its BGE-M3 outputs into a Qdrant point."""
+        source = str(chunk.metadata.get("source", file_path))
+        page = chunk.metadata.get("page")
+
+        # Deterministic id: re-ingesting the same document overwrites its points.
+        point_id = uuid5(NAMESPACE_URL, f"{source}:{page}:{chunk_index}")
+
+        sparse = embeddings["lexical_weights"][index_in_batch]
+
+        return VectorPoint(
+            id=point_id,
+            dense=embeddings["dense_vecs"][index_in_batch].tolist(),
+            sparse={
+                int(token_id): float(weight)
+                for token_id, weight in sparse.items()
+            },
+            colbert=embeddings["colbert_vecs"][index_in_batch].tolist(),
+            payload=VectorPayload(
+                text=chunk.page_content,
+                source=source,
+                page=page,
+                document_type=chunk.metadata.get("document_type"),
+            ),
+        )
