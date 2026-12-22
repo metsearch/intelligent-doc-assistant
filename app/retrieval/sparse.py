@@ -33,11 +33,11 @@ class SparseRetriever:
             raise ValueError("Limit must be greater than zero")
 
         try:
-            output = self.embedding_model.model.encode(
+            output = self.embedding_model.encode(
                 [query],
                 return_dense=False,
                 return_sparse=True,
-                return_colbert_vecs=False,
+                return_colbert=False,
             )
 
             sparse_dict = output["lexical_weights"][0]

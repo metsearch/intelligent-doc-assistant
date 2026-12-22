@@ -48,6 +48,25 @@ def test_encode_returns_dense_embeddings(monkeypatch):
     assert model.model.encode_calls == [(["first", "second"], 4, 128)]
 
 
+def test_encode_forwards_representation_flags(monkeypatch):
+    monkeypatch.setattr(embedding_module, "BGEM3FlagModel", FakeEmbeddingBackend)
+    model = EmbeddingModel(model_name="test-model")
+
+    received = {}
+
+    def spy_encode(texts, **kwargs):
+        received.update(kwargs)
+        return {"lexical_weights": [{1734: 0.04}]}
+
+    monkeypatch.setattr(model.model, "encode", spy_encode)
+
+    model.encode(["query"], return_dense=False, return_colbert=False)
+
+    assert received["return_dense"] is False
+    assert received["return_sparse"] is True
+    assert received["return_colbert_vecs"] is False
+
+
 def test_encode_returns_empty_list_without_calling_backend(monkeypatch):
     monkeypatch.setattr(embedding_module, "BGEM3FlagModel", FakeEmbeddingBackend)
     model = EmbeddingModel(model_name="test-model")

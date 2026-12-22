@@ -32,11 +32,11 @@ class ColBERTRetriever:
 
         try:
             # Generate ColBERT token-level vectors
-            output = self.embedding_model.model.encode(
+            output = self.embedding_model.encode(
                 [query],
                 return_dense=False,
                 return_sparse=False,
-                return_colbert_vecs=True,
+                return_colbert=True,
             )
 
             query_vectors = output["colbert_vecs"][0].tolist()

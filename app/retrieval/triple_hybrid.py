@@ -37,11 +37,11 @@ class TripleHybridRetriever:
 
         try:
             # Generate all three representations in one model call.
-            output = self.embedding_model.model.encode(
+            output = self.embedding_model.encode(
                 [query],
                 return_dense=True,
                 return_sparse=True,
-                return_colbert_vecs=True,
+                return_colbert=True,
             )
 
             dense_vector = output["dense_vecs"][0].tolist()

@@ -36,7 +36,16 @@ class EmbeddingModel:
         texts: list[str],
         batch_size: int = 16,
         max_length: int = 512,
+        return_dense: bool = True,
+        return_sparse: bool = True,
+        return_colbert: bool = True,
     ) -> dict[str, object]:
+        """Encode texts with BGE-M3.
+
+        Turn off the representations you don't need to save compute
+        (e.g. a sparse-only retriever passes return_dense=False,
+        return_colbert=False). Disabled keys are absent from the result.
+        """
         if not texts:
             return {
                 "dense_vecs": [],
@@ -49,9 +58,9 @@ class EmbeddingModel:
                 texts,
                 batch_size=batch_size,
                 max_length=max_length,
-                return_dense=True,
-                return_sparse=True,
-                return_colbert_vecs=True,
+                return_dense=return_dense,
+                return_sparse=return_sparse,
+                return_colbert_vecs=return_colbert,
             )
         except Exception as exc:
             logger.exception("Failed to generate embeddings")

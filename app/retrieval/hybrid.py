@@ -34,11 +34,11 @@ class HybridRetriever:
             raise ValueError("Limits must be greater than zero")
 
         try:
-            output = self.embedding_model.model.encode(
+            output = self.embedding_model.encode(
                 [query],
                 return_dense=True,
                 return_sparse=True,
-                return_colbert_vecs=False,
+                return_colbert=False,
             )
 
             dense_vector = output["dense_vecs"][0].tolist()
