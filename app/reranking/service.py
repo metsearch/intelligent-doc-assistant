@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 class RerankerModel(Protocol):
     """Anything that scores documents against a query, in input order.
 
-    Implemented by app.reranking.model.RerankerModel (local BGE) and
+    Implemented by app.reranking.bge.RerankerModel (local BGE) and
     app.reranking.cohere.CohereRerankerModel (Cohere API).
     """
 

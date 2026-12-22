@@ -22,7 +22,7 @@ from app.evaluation.metrics.evaluate_retriever import (
     evaluate_run,
     rank_scores,
 )
-from app.reranking.model import RerankerModel
+from app.reranking.bge import RerankerModel
 from app.reranking.service import RerankingService
 from app.retrieval.dense import DenseRetriever
 from app.vectorstore.client import create_qdrant_client
